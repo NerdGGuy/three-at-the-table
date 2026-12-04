@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three at the Table</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--PWA_HEAD-->
+<style>
+<!--@include style.css-->
+</style>
+</head>
+<body>
+
+<main id="menu">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Three players, one tablet</p>
+      <h1>Three at the Table</h1>
+      <p class="lede">Lay the tablet flat and sit round it. Each of you gets a colour and your own edge of the screen.</p>
+    </div>
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+      <polygon points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35" fill="none" stroke="#3A4359" stroke-width="3"></polygon>
+      <circle cx="60" cy="96" r="15" fill="#F2B544"></circle>
+      <circle cx="28.8" cy="42" r="15" fill="#6CB8F0"></circle>
+      <circle cx="91.2" cy="42" r="15" fill="#E5674F"></circle>
+    </svg>
+  </header>
+
+  <fieldset class="games">
+    <legend class="sr">Game</legend>
+    <label class="game">
+      <input type="radio" name="game" id="g0" value="0" checked>
+      <span class="tick" aria-hidden="true"></span>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,6 54.5,45 9.5,45" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <polygon points="32,58 9.5,19 54.5,19" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <circle cx="32" cy="55" r="5" fill="#F2B544"></circle><circle cx="12" cy="20" r="5" fill="#6CB8F0"></circle><circle cx="52" cy="20" r="5" fill="#E5674F"></circle>
+      </svg>
+      <h2>Chinese Checkers</h2>
+      <p>Race your pegs across the star, hopping over anyone in the way.</p>
+      <p class="facts">121 holes · 10 pegs each · first home wins</p>
+    </label>
+    <label class="game">
+      <input type="radio" name="game" id="g1" value="1">
+      <span class="tick" aria-hidden="true"></span>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="20.7,9 32,15.5 32,28.5 20.7,35 9.4,28.5 9.4,15.5" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <polygon points="43.3,9 54.6,15.5 54.6,28.5 43.3,35 32,28.5 32,15.5" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <polygon points="32,28.5 43.3,35 43.3,48 32,54.5 20.7,48 20.7,35" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <circle cx="32" cy="41.5" r="5" fill="#F2B544"></circle><circle cx="20.7" cy="22" r="5" fill="#6CB8F0"></circle><circle cx="43.3" cy="22" r="5" fill="#E5674F"></circle>
+      </svg>
+      <h2>Penguin Tile Grab</h2>
+      <p>Slide in a straight line, keep the tile you left, strand your rivals.</p>
+      <p class="facts">60 tiles · 3 penguins each · most points wins</p>
+    </label>
+    <label class="game">
+      <input type="radio" name="game" id="g2" value="2">
+      <span class="tick" aria-hidden="true"></span>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,6 54.5,19 54.5,45 32,58 9.5,45 9.5,19" stroke="#F3EEE3" stroke-width="2" stroke-linejoin="round"></polygon>
+        <circle cx="19" cy="32" r="5" fill="#F2B544"></circle><circle cx="32" cy="32" r="4" fill="#E5674F" stroke="#F2B544" stroke-width="2"></circle><circle cx="45" cy="32" r="5" fill="#F2B544"></circle>
+      </svg>
+      <h2>Hex Reversi</h2>
+      <p>Trap a line of pieces in any of six directions and flip them.</p>
+      <p class="facts">61 cells · most pieces wins</p>
+    </label>
+  </fieldset>
+
+  <div class="setup">
+    <fieldset class="box">
+      <legend>Players</legend>
+      <div class="names">
+        <label for="n0"><span style="background: var(--p1)"></span><input id="n0" maxlength="12" value="Player 1" autocomplete="off" aria-label="Name of the first player"></label>
+        <label for="n1"><span style="background: var(--p2)"></span><input id="n1" maxlength="12" value="Player 2" autocomplete="off" aria-label="Name of the second player"></label>
+        <label for="n2"><span style="background: var(--p3)"></span><input id="n2" maxlength="12" value="Player 3" autocomplete="off" aria-label="Name of the third player"></label>
+      </div>
+    </fieldset>
+    <fieldset class="box">
+      <legend>Seating</legend>
+      <div class="seg">
+        <label><input type="radio" name="seating" id="seat-round" value="round"><b>Round the table</b><small>Each score panel faces its own edge</small></label>
+        <label><input type="radio" name="seating" id="seat-row" value="row"><b>Side by side</b><small>Everything faces one way</small></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="start" type="button">Start Chinese Checkers</button>
+    <button class="btn tall" id="resume" type="button" hidden>Resume</button>
+    <button class="btn tall" id="install" type="button" hidden>Install app</button>
+  </div>
+  <p class="tip" id="ios-tip" hidden>To install this on an iPad or iPhone, tap Share, then Add to Home Screen.</p>
+  <p class="note" id="trouble" role="alert" hidden></p>
+</main>
+
+<section id="play" hidden>
+  <div class="bar">
+    <button class="btn" id="back" type="button">Games</button>
+    <h2 id="title">Chinese Checkers</h2>
+    <div class="tools">
+      <button class="btn" id="undo" type="button" disabled>Undo</button>
+      <button class="btn" id="rules-btn" type="button">Rules</button>
+      <button class="btn" id="fs" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="table round" id="table">
+    <div class="seat" data-p="1"><div class="who"><span class="dot"></span><span class="name"></span></div><div class="tally"><span class="num">0</span><span class="unit"></span></div><div class="status"></div></div>
+    <div class="board">
+      <canvas id="gpu" aria-label="Game board. Tap a piece or a cell to play."></canvas>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="result" id="result" hidden>
+        <div class="card">
+          <h3 id="result-title"></h3>
+          <ul id="result-list"></ul>
+          <div class="row">
+            <button class="primary" id="again" type="button">Play again</button>
+            <button class="btn tall" id="result-games" type="button">Games</button>
+            <button class="btn tall" id="result-hide" type="button">See the board</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="seat" data-p="2"><div class="who"><span class="dot"></span><span class="name"></span></div><div class="tally"><span class="num">0</span><span class="unit"></span></div><div class="status"></div></div>
+    <div class="seat" data-p="0"><div class="who"><span class="dot"></span><span class="name"></span></div><div class="tally"><span class="num">0</span><span class="unit"></span></div><div class="status"></div></div>
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="in">
+      <h3 id="rules-title"></h3>
+      <ol id="rules-list"></ol>
+      <div class="row">
+        <button class="btn" id="restart" type="button">Start this game over</button>
+        <button class="btn" id="rules-close" type="button">Back to the board</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+<!--@include app.js-->
+</script>
+</body>
+</html>
