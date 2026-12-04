@@ -1,0 +1,17 @@
+{
+  "name": "three-at-the-table",
+  "private": true,
+  "type": "module",
+  "description": "Chinese Checkers, Penguin Tile Grab and Hex Reversi for three players round one tablet. Rules in WebAssembly, boards in WebGPU.",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node test/rules.mjs",
+    "test:browser": "node test/play.mjs && node test/pwa.mjs",
+    "icons": "node tools/icons.mjs icons",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.4"
+  }
+}
